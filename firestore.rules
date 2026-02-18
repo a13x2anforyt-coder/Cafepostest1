@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Products Collection Rules
+    match /products/{productId} {
+      // Allow reading products by anyone (or restrict to authenticated users if preferred)
+      allow read: if true;
+      
+      // Allow create/update/delete only for authenticated users
+      allow write: if request.auth != null;
+
+      // Optional: Data Validation Rules example
+      // allow create: if request.auth != null 
+      //               && request.resource.data.price >= 0
+      //               && request.resource.data.title.size() > 0;
+    }
+  }
+}

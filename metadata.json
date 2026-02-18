@@ -1,0 +1,5 @@
+{
+  "name": "Cafe POS System",
+  "description": "A modern Point of Sale system for cafes with Firebase Authentication and Firestore integration, styled with Tailwind CSS.",
+  "requestFramePermissions": []
+}
